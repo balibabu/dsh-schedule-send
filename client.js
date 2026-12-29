@@ -5,37 +5,40 @@ window.__ModuleLoader__.load({
     const { createPortal } = require('react-dom')
     const { createElement: h, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } = React
 
-    const fill = percent => `color-mix(in srgb, var(--dsw-alias-label-primary) ${percent}%, transparent)`
     const CSS = `
-.dsss-glass{box-sizing:border-box;color:var(--dsw-alias-label-primary);border:1px solid ${fill(14)};
-  background:linear-gradient(135deg,${fill(11)},${fill(3)} 45%,${fill(8)}),color-mix(in srgb,var(--dsw-alias-bg-overlay) 58%,transparent);
+.dsss-glass{box-sizing:border-box;color-scheme:dark;color:#f5f5f7;border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 45%,rgba(255,255,255,.03)),rgba(14,14,18,.76);
   -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.18)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 8px 24px rgba(0,0,0,.4)}
 .dsss-pop{position:fixed;z-index:1200;width:256px;max-width:calc(100vw - 32px);padding:12px;border-radius:26px;transform-origin:bottom left;animation:dsss-in .2s cubic-bezier(.2,.9,.3,1.25)}
 @keyframes dsss-in{from{opacity:0;transform:scale(.9)}}
-.dsss-head{font-size:12px;line-height:16px;padding:0 4px 8px;color:var(--dsw-alias-label-secondary)}
-.dsss-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.dsss-chip,.dsss-x,.dsss-trigger{font:inherit;cursor:pointer;padding:0;border:0;color:inherit;transition:background .15s,transform .1s}
-.dsss-chip{height:38px;border-radius:19px;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;background:${fill(9)};box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-.dsss-chip:hover:enabled,.dsss-x:hover:enabled{background:${fill(20)}}
-.dsss-chip:active:enabled,.dsss-x:active:enabled{transform:scale(.92)}
-.dsss-chip:disabled,.dsss-x:disabled{opacity:.4;cursor:default}
+.dsss-head{font-size:12px;line-height:16px;padding:0 4px 8px;color:rgba(235,235,245,.6)}
+.dsss-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dsss-chip,.dsss-go,.dsss-x,.dsss-trigger{font:inherit;cursor:pointer;padding:0;border:0;color:inherit;transition:background .15s,transform .1s}
+.dsss-chip,.dsss-go,.dsss-input{height:38px;border-radius:19px;font-size:13px;font-variant-numeric:tabular-nums}
+.dsss-chip,.dsss-x{background:rgba(255,255,255,.07)}
+.dsss-chip:hover:enabled,.dsss-x:hover:enabled{background:rgba(255,255,255,.14)}
+.dsss-input{box-sizing:border-box;width:100%;margin-top:8px;padding:0 12px;border:1px solid rgba(255,255,255,.09);background:rgba(0,0,0,.35);color:inherit;font-family:inherit}
+.dsss-go{width:100%;margin-top:8px;font-weight:600}
+.dsss-go,.dsss-chip[aria-pressed="true"],.dsss-chip[aria-pressed="true"]:hover:enabled{background:#0a6fdb;color:#fff}
+.dsss-chip:active:enabled,.dsss-go:active:enabled,.dsss-x:active:enabled{transform:scale(.94)}
+.dsss-chip:disabled,.dsss-go:disabled,.dsss-x:disabled{opacity:.4;cursor:default}
 .dsss-trigger{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:transparent;color:var(--dsw-alias-label-secondary)}
 .dsss-trigger:hover:enabled,.dsss-trigger[aria-expanded="true"]{background:var(--dsw-alias-interactive-bg-hover)}
 .dsss-trigger:disabled{opacity:.4;cursor:not-allowed}
-.dsss-chip:focus-visible,.dsss-x:focus-visible,.dsss-trigger:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
+.dsss-chip:focus-visible,.dsss-go:focus-visible,.dsss-input:focus-visible,.dsss-x:focus-visible,.dsss-trigger:focus-visible{outline:2px solid #0a84ff;outline-offset:2px}
 .dsss-card{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;min-height:40px;margin-left:auto;padding:5px 5px 5px 14px;border-radius:22px;font-size:13px;line-height:18px}
 .dsss-card--plain{padding-right:14px}
 .dsss-text{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.dsss-time{flex:none;font-size:12px;white-space:nowrap;color:var(--dsw-alias-label-secondary)}
-.dsss-x{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:${fill(11)}}
-.dsss-error{color:var(--dsw-alias-state-error-primary)}
+.dsss-time{flex:none;font-size:12px;white-space:nowrap;color:rgba(235,235,245,.6)}
+.dsss-x{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%}
+.dsss-error{color:#ff6961}
 [data-chat-flow-kind="command"]:has([data-ss-gone]){margin-top:0!important}
-@media (prefers-reduced-motion:reduce){.dsss-pop{animation:none}.dsss-chip,.dsss-x{transition:none}}
-@media (prefers-reduced-transparency:reduce){.dsss-glass{background:var(--dsw-alias-bg-overlay);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){.dsss-pop{animation:none}.dsss-chip,.dsss-go,.dsss-x{transition:none}}
+@media (prefers-reduced-transparency:reduce){.dsss-glass{background:#1c1c1e;backdrop-filter:none;-webkit-backdrop-filter:none}}
 `
 
-    const PRESETS = [['5m', 5], ['30m', 30], ['1hr', 60], ['2hr', 120], ['3hr', 180], ['4hr', 240], ['5hr', 300]]
+    const PRESETS = [['30m', 30], ['1hr', 60], ['2hr', 120], ['3hr', 180], ['4hr', 240], ['5hr', 300]]
 
     // Server replies that mean there is nothing left to cancel.
     const GONE = /left the queue|no longer queued/i
@@ -140,6 +143,19 @@ window.__ModuleLoader__.load({
       }, [rootRef, open, close, portalRef])
     }
 
+    function localInputValue(epoch) {
+      const date = new Date(epoch)
+      const pad = value => String(value).padStart(2, '0')
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+        + `T${pad(date.getHours())}:${pad(date.getMinutes())}`
+    }
+
+    function parseLocalInput(value) {
+      if (typeof value !== 'string' || value === '') return Number.NaN
+      const epoch = new Date(value).getTime()
+      return Number.isFinite(epoch) ? epoch : Number.NaN
+    }
+
     function formatTime(epoch) {
       const date = new Date(epoch)
       const today = date.toDateString() === new Date().toDateString()
@@ -215,6 +231,8 @@ window.__ModuleLoader__.load({
       const [open, setOpen] = useState(false)
       const [busy, setBusy] = useState(false)
       const [error, setError] = useState('')
+      const [picked, setPicked] = useState(Number.NaN)
+      const [choice, setChoice] = useState('')
       const rootRef = useRef(null)
       const triggerRef = useRef(null)
       const panelRef = useRef(null)
@@ -243,8 +261,19 @@ window.__ModuleLoader__.load({
         if (open && disabled && !busy) setOpen(false)
       }, [open, disabled, busy])
 
-      const schedule = async minutes => {
+      const valid = picked > Date.now()
+      const pick = (label, epoch) => {
+        setChoice(label)
+        setPicked(epoch)
+        setError('')
+      }
+
+      const schedule = async () => {
         if (busy || scheduleSend === null) return
+        if (!(picked > Date.now())) {
+          setError('Pick a future time')
+          return
+        }
         setBusy(true)
         setError('')
         try {
@@ -252,7 +281,7 @@ window.__ModuleLoader__.load({
           const result = await scheduleSend({
             v: 1,
             id: mintId(),
-            at: Date.now() + minutes * 60_000,
+            at: picked,
             text: draft,
             ...(zone === undefined ? {} : { tz: zone }),
           })
@@ -282,7 +311,7 @@ window.__ModuleLoader__.load({
           'aria-expanded': open,
           title,
           disabled,
-          onClick: () => { setError(''); setOpen(value => !value) },
+          onClick: () => { pick('', Number.NaN); setOpen(value => !value) },
         }, h(AlarmClockIcon, { size: 16 })),
         open ? createPortal(
           h('div', {
@@ -298,9 +327,25 @@ window.__ModuleLoader__.load({
             type: 'button',
             className: 'dsss-chip',
             disabled: busy,
-            onClick: () => { void schedule(minutes) },
+            'aria-pressed': choice === label,
+            onClick: () => { pick(label, Date.now() + minutes * 60_000) },
           }, label))),
-          error === '' ? null : h('div', { className: 'dsss-head dsss-error', role: 'alert' }, error),
+          h('input', {
+            type: 'datetime-local',
+            className: 'dsss-input',
+            'aria-label': 'Custom time',
+            value: Number.isFinite(picked) ? localInputValue(picked) : '',
+            min: localInputValue(Date.now()),
+            onChange: event => { pick('', parseLocalInput(event.target.value)) },
+          }),
+          h('button', {
+            type: 'button',
+            className: 'dsss-go',
+            disabled: !valid || busy,
+            onClick: () => { void schedule() },
+          }, busy ? 'Scheduling…' : 'Schedule'),
+          error === '' && (valid || !Number.isFinite(picked)) ? null
+            : h('div', { className: 'dsss-head dsss-error', role: 'alert', style: { padding: '8px 4px 0' } }, error || 'Pick a future time'),
           ), document.body) : null,
       )
     }
