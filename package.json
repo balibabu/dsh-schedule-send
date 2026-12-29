@@ -1,0 +1,23 @@
+{
+  "name": "dsh-schedule-send",
+  "version": "0.1.0",
+  "description": "Schedule-send from the DeepSeek Harness composer: write a message now and have it delivered into the same conversation later as a normal user message.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
